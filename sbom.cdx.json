@@ -1,0 +1,73 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "data",
+      "bom-ref": "seclists",
+      "name": "SecLists"
+    },
+    "properties": [
+      {
+        "name": "seclists:tracked-file-count",
+        "value": "347"
+      },
+      {
+        "name": "seclists:tracked-tree-sha256",
+        "value": "a233c0693fb0d10a2c62f3e662018ac05c0e2c157db29ccdbdff333b861fc511"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "data",
+      "bom-ref": "source:fuzzdb",
+      "name": "FuzzDB",
+      "description": "Files identified by their FUZZDB_ prefixes and credited in the repository README."
+    },
+    {
+      "type": "application",
+      "bom-ref": "source:laudanum",
+      "name": "Laudanum",
+      "description": "Vendored collection. Its directory and accompanying README give different versions."
+    },
+    {
+      "type": "data",
+      "bom-ref": "source:svndigger",
+      "name": "SVNDigger",
+      "description": "Vendored wordlists identified by the repository's credits and their directory."
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:Scripts/Backdoors/Web Backdoors/FUZZDB_nc.exe",
+      "name": "Scripts/Backdoors/Web Backdoors/FUZZDB_nc.exe",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e355a8decae502578e5bb649b4336b89b13c5daa07b2b23c6737989ecc0fa851"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:Scripts/Backdoors/Web Backdoors/laudanum-0.8/jsp/cmd.war",
+      "name": "Scripts/Backdoors/Web Backdoors/laudanum-0.8/jsp/cmd.war",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d4b46713dbd49a5a1177586ae3a23f8c837f4ae3692c93920cc712d6951fe713"
+        }
+      ]
+    }
+  ],
+  "compositions": [
+    {
+      "aggregate": "incomplete",
+      "assemblies": [
+        "seclists"
+      ]
+    }
+  ]
+}
