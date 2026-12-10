@@ -1,0 +1,38 @@
+name: CycloneDX SBOM
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+  merge_group:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate CycloneDX SBOM
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14'
+      - name: Check inventory and generator tests
+        run: |
+          python3 tools/generate_sbom.py --check
+          python3 -B -m unittest discover -s tests
+      - name: Validate CycloneDX 1.5 schema
+        shell: bash
+        run: |
+          cli="$RUNNER_TEMP/cyclonedx"
+          curl --fail --silent --show-error --location \
+            https://github.com/CycloneDX/cyclonedx-cli/releases/download/v0.33.1/cyclonedx-linux-x64 \
+            --output "$cli"
+          printf '%s  %s\n' bfc8b2538da86fe239bc53658bbb63c1c8c510a293c1e6891aa5bea5d3c58746 "$cli" \
+            | sha256sum --check
+          chmod +x "$cli"
+          "$cli" validate --input-file sbom.cdx.json --input-version v1_5 --fail-on-errors

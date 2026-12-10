@@ -30,3 +30,25 @@ Most anyone submitting content to the repo will get their name added to the cred
 - Thanks to Blessen Thomas for recommending Mario's/cure53's XSS vectors
 
 :::
+
+## Software bill of materials
+
+[`sbom.cdx.json`](sbom.cdx.json) is the CycloneDX 1.5 inventory for this fork.
+It records a SHA-256 digest of tracked corpus files, including their paths,
+Git modes, and file contents. It also lists identifiable third-party collections
+and hashes for tracked binaries and archives with recognized extensions.
+The inventory tools and generated SBOM are excluded from the corpus digest.
+
+Component provenance is incomplete. The generator uses tracked paths and
+repository credits, leaves unverified versions blank, and hashes binaries
+and archives without running or unpacking them. The SBOM does not enumerate
+dependencies inside the samples or the software environments that can run them.
+
+Use Python 3.11 or newer in a Git checkout with line ending conversion disabled.
+Stage new or removed files before generating the inventory, then commit
+`sbom.cdx.json` with the corpus changes.
+
+```sh
+python3 tools/generate_sbom.py
+python3 tools/generate_sbom.py --check
+```
